@@ -5,7 +5,7 @@ description: "Angela Zheng's personal website home page"
 
 # <span class="hidden md:inline">➾ </span>welcome! 💐
 
-I'm an incoming second-year student at the University of Toronto studying Computer Science and Physics, currently working as an Analytic Escalations Developer Intern at [Kinaxis](https://www.kinaxis.com/en). I'm interested in exploring the fields of computer science and physics, particularly AI/ML, astrophysics, and quantum computing. At UofT, I'm currently involved in the [WISE](https://wise.skule.ca/) Conference team and [UTAT Space Systems](https://www.utat.ca/space-systems) Firmware team.
+I'm a second-year student at the University of Toronto studying Computer Science and Physics, having previously worked as an Analytic Escalations Developer Intern at [Kinaxis](https://www.kinaxis.com/en) (Summer 2026). I'm interested in exploring the fields of computer science and physics, particularly AI/ML, astrophysics, and quantum computing. At UofT, I'm currently a [PythonTA](https://github.com/pyta-uoft) Software Developer, [UTMIST](https://github.com/UTMIST) Web & Internal Tooling Developer, and [WISE Conference](https://github.com/WISE-UofT) Operations Director.
 
 # <span class="hidden md:inline">➾ </span>about me 🌟
 
