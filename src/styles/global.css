@@ -55,3 +55,27 @@
     var(--color-dark) !important;
   color: var(--color-light) !important;
 }
+
+.callout {
+  @apply from-salmon/25 via-lilac/25 to-aquamarine/25 dark:from-rose/25 dark:via-eggplant/25 dark:to-teal/25 rounded-lg bg-linear-90 p-3 md:p-4;
+}
+
+.markdown-callout {
+  @apply my-5 text-center;
+}
+
+.callout-attribution {
+  @apply text-xs md:text-sm;
+}
+
+.markdown-callout > .callout-attribution {
+  @apply mt-3;
+}
+
+.prose .markdown-callout > :first-child {
+  margin-top: 0;
+}
+
+.prose .markdown-callout > :last-child {
+  margin-bottom: 0;
+}
