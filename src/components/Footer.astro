@@ -1,5 +1,13 @@
 ---
 import SocialLinks from "./ui/SocialLinks.astro";
+
+const lastCommitDate = import.meta.env.LAST_COMMIT_DATE;
+const formattedDate = new Date(lastCommitDate).toLocaleDateString("en-CA", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
 ---
 
 <footer
@@ -24,13 +32,7 @@ import SocialLinks from "./ui/SocialLinks.astro";
       />
     </div>
     <div class="text-center text-sm italic">
-      my website is <a
-        href="https://github.com/angelayzheng/angelazheng"
-        target="_blank"
-        class="hover:text-teal dark:hover:text-aquamarine font-medium"
-      >
-        open source</a
-      >!
+      last updated on <time datetime={lastCommitDate}>{formattedDate}</time>
     </div>
   </div>
 </footer>

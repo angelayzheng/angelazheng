@@ -1,9 +1,15 @@
 // @ts-check
+import { execFileSync } from "node:child_process";
 import { defineConfig, passthroughImageService } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
+
+const lastCommitDate = execFileSync("git", ["log", "-1", "--format=%cs"], {
+  cwd: new URL(".", import.meta.url),
+  encoding: "utf8",
+}).trim();
 
 function formatMarkdownHtml() {
   return (/** @type {any} */ tree) => {
@@ -84,6 +90,9 @@ export default defineConfig({
   ],
 
   vite: {
+    define: {
+      "import.meta.env.LAST_COMMIT_DATE": JSON.stringify(lastCommitDate),
+    },
     plugins: [tailwindcss()],
   },
 
