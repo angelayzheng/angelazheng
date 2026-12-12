@@ -3,18 +3,8 @@ import "../styles/global.css";
 
 import Layout from "../layouts/Layout.astro";
 import Banner from "../components/Banner.astro";
-import BlogCard from "../components//blog/BlogCard.astro";
-
-const allPosts = Object.values(
-  import.meta.glob("./blog/*.{md,mdx}", { eager: true }),
-) as any[];
-
-// sort by frontmatter.date (newest first). Handles missing/invalid dates.
-const posts = allPosts.slice().sort((a, b) => {
-  const da = new Date(a.frontmatter?.date || 0).getTime();
-  const db = new Date(b.frontmatter?.date || 0).getTime();
-  return db - da;
-});
+import BlogCard from "../components/blog/BlogCard.astro";
+import { posts } from "../lib/blog";
 ---
 
 <Layout title="Blog">
@@ -27,11 +17,18 @@ const posts = allPosts.slice().sort((a, b) => {
     <div class="mt-6 text-center text-xl italic">
       thoughts of an overthinker <span class="not-italic">📚</span>
     </div>
+    <p class="mt-3 text-center text-sm">
+      <a
+        href="/rss.xml"
+        class="text-teal dark:text-aquamarine underline underline-offset-4"
+        >RSS feed</a
+      >
+    </p>
   </Banner>
 
   <div class="mx-auto my-4 max-w-5xl px-4 py-4 md:px-6 lg:px-8">
     {
-      posts.map((post: any) => (
+      posts.map((post) => (
         <BlogCard url={post.url} frontmatter={post.frontmatter} />
       ))
     }
