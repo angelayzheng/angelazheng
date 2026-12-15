@@ -3,6 +3,8 @@ import "../../styles/global.css";
 import NavLink from "./NavLink.astro";
 import ThemeSwitch from "../ui/ThemeSwitch.astro";
 import SocialLinks from "../ui/SocialLinks.astro";
+
+const showHangingPlant = Astro.url.pathname === "/";
 ---
 
 <nav
@@ -10,7 +12,7 @@ import SocialLinks from "../ui/SocialLinks.astro";
 >
   <div class="flex items-center justify-between md:justify-start">
     <!-- Logo -->
-    <div class="md:mr-12">
+    <div class="md:mr-4 lg:mr-8">
       <a href="/"
         ><img
           src="/images/name-dark.png"
@@ -50,21 +52,19 @@ import SocialLinks from "../ui/SocialLinks.astro";
       </svg>
     </button>
 
+    <!-- Theme Switch and Social Links - Desktop -->
+    <div class="hidden items-center gap-4 md:mr-6 md:flex lg:mr-12 lg:gap-2">
+      <SocialLinks />
+      <ThemeSwitch />
+    </div>
+
     <!-- Navigation Links - Desktop -->
-    <div class="hidden md:flex md:gap-8">
+    <div class="hidden md:flex md:gap-4 lg:gap-8">
       <NavLink title="home" link="/" />
       <NavLink title="projects" link="/projects/" />
       <NavLink title="research" link="/research/" />
       <NavLink title="blog" link="/blog/" />
       <NavLink title="gallery" link="/gallery/" />
-    </div>
-
-    <!-- Theme Switch and Social Links - Desktop -->
-    <div class="hidden md:mr-6 md:ml-auto md:flex md:items-center">
-      <ThemeSwitch />
-    </div>
-    <div class="hidden md:block">
-      <SocialLinks />
     </div>
   </div>
 
@@ -86,6 +86,8 @@ import SocialLinks from "../ui/SocialLinks.astro";
       </div>
     </div>
   </div>
+
+  {showHangingPlant && <div class="hanging-plant" aria-hidden="true" />}
 </nav>
 
 <script>
@@ -107,6 +109,33 @@ import SocialLinks from "../ui/SocialLinks.astro";
 </script>
 
 <style>
+  .hanging-plant {
+    display: none;
+  }
+
+  @media (min-width: 80rem) {
+    nav:has(> .hanging-plant) {
+      --hanging-plant-width: min(
+        10rem,
+        calc((100% - var(--container-4xl)) / 2 - 2rem)
+      );
+      padding-inline-end: calc(var(--hanging-plant-width) + 2rem);
+    }
+
+    .hanging-plant {
+      position: absolute;
+      top: 0;
+      left: calc((100% + var(--container-4xl)) / 2);
+      z-index: 1;
+      display: block;
+      width: var(--hanging-plant-width);
+      aspect-ratio: 239 / 805;
+      background: url("../../assets/art/hanging-plant.svg") top center / contain
+        no-repeat;
+      pointer-events: none;
+    }
+  }
+
   /* Prevent transition on page load */
   .mobile-menu {
     visibility: hidden;
