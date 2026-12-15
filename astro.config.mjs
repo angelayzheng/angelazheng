@@ -82,12 +82,7 @@ export default defineConfig({
     }),
   },
 
-  integrations: [
-    icon(),
-    mdx({
-      rehypePlugins: [formatMarkdownHtml],
-    }),
-  ],
+  integrations: [icon(), mdx()],
 
   vite: {
     define: {
