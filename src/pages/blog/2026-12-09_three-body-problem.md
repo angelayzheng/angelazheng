@@ -3,7 +3,7 @@ layout: ../../layouts/BlogLayout.astro
 title: The Three-Body Problem
 date: 2026-12-09T00:12:00.000-04:00
 description: feeling very existential 🌌
-tags: ["books", "physics", "computer science"]
+tags: ["books", "physics", "computer science", "thoughts"]
 ---
 
 In the past 24 hours, I read _The Three-Body Problem_ by Liu Cixin. Having (almost) survived another semester of university, during which I haven't had the chance to be very creative in the past few months, I decided to write down some of my thoughts. I do not think my thoughts are particularly enlightening or novel, but I find that I enjoy trying to capture my more abstract thoughts about my life and the humanness of it all.
