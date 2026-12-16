@@ -1,6 +1,7 @@
 ---
 import SocialLinks from "./ui/SocialLinks.astro";
 
+const showBubbleTea = Astro.url.pathname === "/";
 const lastCommitDate = import.meta.env.LAST_COMMIT_DATE;
 const formattedDate = new Date(lastCommitDate).toLocaleDateString("en-CA", {
   year: "numeric",
@@ -11,8 +12,9 @@ const formattedDate = new Date(lastCommitDate).toLocaleDateString("en-CA", {
 ---
 
 <footer
-  class="from-aquamarine via-lilac to-salmon dark:from-teal dark:via-eggplant dark:to-rose bg-linear-90 pt-8 pb-6"
+  class="from-aquamarine via-lilac to-salmon dark:from-teal dark:via-eggplant dark:to-rose relative bg-linear-90 pt-8 pb-6"
 >
+  {showBubbleTea && <div class="bubble-tea" aria-hidden="true" />}
   <div class="flex flex-col items-center gap-2">
     <SocialLinks />
     <div class="mt-4">
@@ -36,3 +38,27 @@ const formattedDate = new Date(lastCommitDate).toLocaleDateString("en-CA", {
     </div>
   </div>
 </footer>
+
+<style>
+  .bubble-tea {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .bubble-tea {
+      position: absolute;
+      top: 0;
+      left: max(0.75rem, calc((100% - var(--container-4xl)) / 2 - 7rem));
+      display: block;
+      width: clamp(
+        2.5rem,
+        calc((100% - var(--container-4xl)) / 2 - 2rem),
+        5rem
+      );
+      aspect-ratio: 373 / 655;
+      transform: translateY(-75%);
+      background: url("../assets/art/bubble-tea.svg") center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+</style>
